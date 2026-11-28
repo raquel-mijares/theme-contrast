@@ -47,6 +47,16 @@ describe("resolveColor", () => {
     expect(() => resolveColor(tokens, "color.gap")).toThrow("spacing.small is a dimension token, not a color");
   });
 
+  it("names the color space when it is not srgb", () => {
+    expect(() => resolveColor(tokens, "color.wide")).toThrow(
+      "color.wide: display-p3 colors are not supported yet, only srgb",
+    );
+  });
+
+  it("asks for a colorSpace when the color has none", () => {
+    expect(() => resolveColor(tokens, "color.bare")).toThrow("color.bare: colors need a colorSpace and components");
+  });
+
   it("refuses translucent colors instead of guessing the backdrop", () => {
     expect(() => resolveColor(tokens, "color.overlay")).toThrow("not supported yet");
   });

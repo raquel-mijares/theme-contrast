@@ -28,8 +28,11 @@ function toRgb(value: unknown, path: string): Rgb {
   if (typeof value === "string") {
     throw new Error(`${path}: "${value}" is a string, but DTCG 2025.10 colors are objects with colorSpace and components`);
   }
-  if (!isRecord(value) || value.colorSpace !== "srgb") {
-    throw new Error(`${path}: only srgb colors are supported`);
+  if (!isRecord(value) || typeof value.colorSpace !== "string") {
+    throw new Error(`${path}: colors need a colorSpace and components`);
+  }
+  if (value.colorSpace !== "srgb") {
+    throw new Error(`${path}: ${value.colorSpace} colors are not supported yet, only srgb`);
   }
   const { components, alpha = 1 } = value;
   if (
