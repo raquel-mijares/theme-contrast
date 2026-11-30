@@ -36,6 +36,14 @@ function toRgb(value: unknown, path: string): Rgb {
   }
   const { components, alpha = 1 } = value;
   if (
+    Array.isArray(components) &&
+    components.length === 3 &&
+    components.every((c) => typeof c === "number" && Number.isInteger(c) && c >= 0 && c <= 255) &&
+    components.some((c) => c > 1)
+  ) {
+    throw new Error(`${path}: components look like 0-255 values, but DTCG srgb components go from 0 to 1 (divide by 255)`);
+  }
+  if (
     !Array.isArray(components) ||
     components.length !== 3 ||
     !components.every((c) => typeof c === "number" && c >= 0 && c <= 1)

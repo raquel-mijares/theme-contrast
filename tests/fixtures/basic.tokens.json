@@ -13,7 +13,9 @@
     "legacy": { "$value": "#777777" },
     "gap": { "$value": "{spacing.small}" },
     "wide": { "$value": { "colorSpace": "display-p3", "components": [1, 0, 0] } },
-    "bare": { "$value": { "components": [1, 0, 0] } }
+    "bare": { "$value": { "components": [1, 0, 0] } },
+    "bytes": { "$value": { "colorSpace": "srgb", "components": [119, 119, 119] } },
+    "negative": { "$value": { "colorSpace": "srgb", "components": [-0.1, 0, 0] } }
   },
   "spacing": {
     "$type": "dimension",

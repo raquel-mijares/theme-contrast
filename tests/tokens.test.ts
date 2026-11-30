@@ -57,6 +57,18 @@ describe("resolveColor", () => {
     expect(() => resolveColor(tokens, "color.bare")).toThrow("color.bare: colors need a colorSpace and components");
   });
 
+  it("explains when components use 0-255 instead of 0-1", () => {
+    expect(() => resolveColor(tokens, "color.bytes")).toThrow(
+      "color.bytes: components look like 0-255 values, but DTCG srgb components go from 0 to 1 (divide by 255)",
+    );
+  });
+
+  it("keeps the range error for components that are not 0-255 values", () => {
+    expect(() => resolveColor(tokens, "color.negative")).toThrow(
+      "color.negative: components must be three numbers between 0 and 1",
+    );
+  });
+
   it("refuses translucent colors instead of guessing the backdrop", () => {
     expect(() => resolveColor(tokens, "color.overlay")).toThrow("not supported yet");
   });
