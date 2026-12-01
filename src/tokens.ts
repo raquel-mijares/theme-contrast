@@ -25,6 +25,9 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
 }
 
 function toRgb(value: unknown, path: string): Rgb {
+  if (typeof value === "string" && /[{}]/.test(value)) {
+    throw new Error(`${path}: "${value}" looks like an alias, but aliases are a token path in braces, like {color.ink}`);
+  }
   if (typeof value === "string") {
     throw new Error(`${path}: "${value}" is a string, but DTCG 2025.10 colors are objects with colorSpace and components`);
   }

@@ -11,6 +11,7 @@
     "muted": { "$value": "{color.subtle}" },
     "subtle": { "$value": "{color.gone}" },
     "legacy": { "$value": "#777777" },
+    "typo": { "$value": "{color.ink" },
     "gap": { "$value": "{spacing.small}" },
     "wide": { "$value": { "colorSpace": "display-p3", "components": [1, 0, 0] } },
     "bare": { "$value": { "components": [1, 0, 0] } },
