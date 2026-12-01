@@ -39,6 +39,12 @@ describe("resolveColor", () => {
     );
   });
 
+  it("explains when an alias is missing a brace", () => {
+    expect(() => resolveColor(tokens, "color.typo")).toThrow(
+      'color.typo: "{color.ink" looks like an alias, but aliases are a token path in braces, like {color.ink}',
+    );
+  });
+
   it("names the type when the token is not a color", () => {
     expect(() => resolveColor(tokens, "spacing.small")).toThrow("spacing.small is a dimension token, not a color");
   });
