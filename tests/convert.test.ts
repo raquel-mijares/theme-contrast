@@ -12,10 +12,15 @@ describe("convertLegacyTokens", () => {
     ]));
     expect(tree).toEqual({
       color: {
-        white: { $type: "color", $value: { colorSpace: "srgb", components: [1, 1, 1] } },
-        ink: { $type: "color", $value: { colorSpace: "srgb", components: [0.4667, 0.4667, 0.4667] } },
+        white: { $type: "color", $value: { colorSpace: "srgb", components: [1, 1, 1], hex: "#ffffff" } },
+        ink: { $type: "color", $value: { colorSpace: "srgb", components: [0.4667, 0.4667, 0.4667], hex: "#777777" } },
       },
     });
+  });
+
+  it("keeps the original color as a lowercase six-digit hex fallback", async () => {
+    const tree = await convertLegacyTokens("", returning([{ path: "color.brand", value: "#1A73E8" }]));
+    expect(tree).toMatchObject({ color: { brand: { $value: { hex: "#1a73e8" } } } });
   });
 
   it("keeps aliases, and they resolve to the final color", async () => {
