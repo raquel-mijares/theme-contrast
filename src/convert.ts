@@ -11,7 +11,7 @@ function hexToSrgb(hex: string) {
   const digits = hex.slice(1);
   const full = digits.length === 3 ? [...digits].map((d) => d + d).join("") : digits;
   const components = [0, 2, 4].map((i) => Math.round((parseInt(full.slice(i, i + 2), 16) / 255) * 10000) / 10000);
-  return { colorSpace: "srgb", components };
+  return { colorSpace: "srgb", components, hex: `#${full.toLowerCase()}` };
 }
 
 function setToken(tree: TokenTree, path: string, token: TokenTree): void {
