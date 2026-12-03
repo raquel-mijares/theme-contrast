@@ -53,6 +53,9 @@ function toRgb(value: unknown, path: string): Rgb {
   ) {
     throw new Error(`${path}: components must be three numbers between 0 and 1`);
   }
+  if (typeof alpha !== "number" || alpha < 0 || alpha > 1) {
+    throw new Error(`${path}: alpha must be a number between 0 and 1`);
+  }
   if (alpha !== 1) {
     throw new Error(`${path}: translucent colors need a backdrop and are not supported yet`);
   }

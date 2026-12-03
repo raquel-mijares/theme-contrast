@@ -78,4 +78,10 @@ describe("resolveColor", () => {
   it("refuses translucent colors instead of guessing the backdrop", () => {
     expect(() => resolveColor(tokens, "color.overlay")).toThrow("not supported yet");
   });
+
+  it("explains when alpha is outside 0 to 1", () => {
+    expect(() => resolveColor(tokens, "color.percent-alpha")).toThrow(
+      "color.percent-alpha: alpha must be a number between 0 and 1",
+    );
+  });
 });
