@@ -6,6 +6,7 @@
     "text": { "$value": "{color.ink}" },
     "background": { "$value": "{color.white}" },
     "overlay": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.5 } },
+    "percent-alpha": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 50 } },
     "loop-a": { "$value": "{color.loop-b}" },
     "loop-b": { "$value": "{color.loop-a}" },
     "muted": { "$value": "{color.subtle}" },
