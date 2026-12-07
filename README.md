@@ -26,6 +26,8 @@ checkPair(tokens, "color.text", "color.background", "large");
 // { ..., size: "large", ratio: 4.4775…, aa: true, aaa: false }
 ```
 
+To check several pairs at once, `checkPairs(tokens, pairs)` takes a list of `{ foreground, background, size? }` and returns one result per pair, in the same order.
+
 The ratio is not rounded before the check, so 4.4775 fails AA for normal text (4.5) even though it would show as 4.5 with one decimal. A missing or broken token throws an error that names the path.
 
 ## Converting legacy tokens

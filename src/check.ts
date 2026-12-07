@@ -10,6 +10,12 @@ export type PairResult = {
   aaa: boolean;
 };
 
+export type Pair = {
+  foreground: string;
+  background: string;
+  size?: TextSize;
+};
+
 export function checkPair(tree: TokenTree, foreground: string, background: string, size: TextSize = "normal"): PairResult {
   const ratio = contrastRatio(resolveColor(tree, foreground), resolveColor(tree, background));
   return {
@@ -20,4 +26,8 @@ export function checkPair(tree: TokenTree, foreground: string, background: strin
     aa: meetsWcag(ratio, "AA", size),
     aaa: meetsWcag(ratio, "AAA", size),
   };
+}
+
+export function checkPairs(tree: TokenTree, pairs: readonly Pair[]): PairResult[] {
+  return pairs.map(({ foreground, background, size }) => checkPair(tree, foreground, background, size));
 }
