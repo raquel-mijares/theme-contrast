@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { checkPair } from "../src/check.js";
+import { checkPair, checkPairs } from "../src/check.js";
 
 const tokens = JSON.parse(readFileSync(new URL("./fixtures/basic.tokens.json", import.meta.url), "utf8"));
 
@@ -23,5 +23,21 @@ describe("checkPair", () => {
 
   it("names the missing token when a path is wrong", () => {
     expect(() => checkPair(tokens, "color.text", "color.surface")).toThrow("Token not found: color.surface");
+  });
+});
+
+describe("checkPairs", () => {
+  it("checks every pair in order, each with its own text size", () => {
+    const results = checkPairs(tokens, [
+      { foreground: "color.text", background: "color.background" },
+      { foreground: "color.text", background: "color.background", size: "large" },
+    ]);
+    expect(results).toHaveLength(2);
+    expect(results[0]).toMatchObject({ size: "normal", aa: false });
+    expect(results[1]).toMatchObject({ size: "large", aa: true });
+  });
+
+  it("returns an empty list when there are no pairs", () => {
+    expect(checkPairs(tokens, [])).toEqual([]);
   });
 });
