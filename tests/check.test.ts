@@ -40,4 +40,13 @@ describe("checkPairs", () => {
   it("returns an empty list when there are no pairs", () => {
     expect(checkPairs(tokens, [])).toEqual([]);
   });
+
+  it("throws and names the path when one pair has a broken token", () => {
+    expect(() =>
+      checkPairs(tokens, [
+        { foreground: "color.text", background: "color.background" },
+        { foreground: "color.muted", background: "color.background" },
+      ]),
+    ).toThrow("color.gone");
+  });
 });
