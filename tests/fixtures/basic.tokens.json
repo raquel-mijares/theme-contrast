@@ -17,7 +17,8 @@
     "wide": { "$value": { "colorSpace": "display-p3", "components": [1, 0, 0] } },
     "bare": { "$value": { "components": [1, 0, 0] } },
     "bytes": { "$value": { "colorSpace": "srgb", "components": [119, 119, 119] } },
-    "negative": { "$value": { "colorSpace": "srgb", "components": [-0.1, 0, 0] } }
+    "negative": { "$value": { "colorSpace": "srgb", "components": [-0.1, 0, 0] } },
+    "focus-width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
   },
   "spacing": {
     "$type": "dimension",

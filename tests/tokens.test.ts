@@ -49,6 +49,10 @@ describe("resolveColor", () => {
     expect(() => resolveColor(tokens, "spacing.small")).toThrow("spacing.small is a dimension token, not a color");
   });
 
+  it("uses the token's own $type over the one from its group", () => {
+    expect(() => resolveColor(tokens, "color.focus-width")).toThrow("color.focus-width is a dimension token, not a color");
+  });
+
   it("names the type when an alias points to a token that is not a color", () => {
     expect(() => resolveColor(tokens, "color.gap")).toThrow("spacing.small is a dimension token, not a color");
   });
