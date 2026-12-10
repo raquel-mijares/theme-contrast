@@ -18,6 +18,7 @@
     "bare": { "$value": { "components": [1, 0, 0] } },
     "bytes": { "$value": { "colorSpace": "srgb", "components": [119, 119, 119] } },
     "negative": { "$value": { "colorSpace": "srgb", "components": [-0.1, 0, 0] } },
+    "unset-red": { "$value": { "colorSpace": "srgb", "components": ["none", 0.5, 0.5] } },
     "focus-width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } }
   },
   "spacing": {
