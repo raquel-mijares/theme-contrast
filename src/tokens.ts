@@ -38,6 +38,9 @@ function toRgb(value: unknown, path: string): Rgb {
     throw new Error(`${path}: ${value.colorSpace} colors are not supported yet, only srgb`);
   }
   const { components, alpha = 1 } = value;
+  if (Array.isArray(components) && components.includes("none")) {
+    throw new Error(`${path}: a "none" component has no value to measure contrast with, so give every component a number`);
+  }
   if (
     Array.isArray(components) &&
     components.length === 3 &&

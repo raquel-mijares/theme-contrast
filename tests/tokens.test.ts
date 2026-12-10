@@ -79,6 +79,12 @@ describe("resolveColor", () => {
     );
   });
 
+  it("explains that a none component cannot be measured", () => {
+    expect(() => resolveColor(tokens, "color.unset-red")).toThrow(
+      'color.unset-red: a "none" component has no value to measure contrast with, so give every component a number',
+    );
+  });
+
   it("refuses translucent colors instead of guessing the backdrop", () => {
     expect(() => resolveColor(tokens, "color.overlay")).toThrow("not supported yet");
   });
