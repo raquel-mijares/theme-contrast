@@ -17,6 +17,9 @@ export type Pair = {
 };
 
 export function checkPair(tree: TokenTree, foreground: string, background: string, size: TextSize = "normal"): PairResult {
+  if (size !== "normal" && size !== "large") {
+    throw new Error(`${foreground} on ${background}: size must be "normal" or "large", not "${String(size)}"`);
+  }
   const ratio = contrastRatio(resolveColor(tree, foreground), resolveColor(tree, background));
   return {
     foreground,

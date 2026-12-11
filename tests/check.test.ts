@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkPair, checkPairs } from "../src/check.js";
+import type { TextSize } from "../src/contrast.js";
 
 const tokens = JSON.parse(readFileSync(new URL("./fixtures/basic.tokens.json", import.meta.url), "utf8"));
 
@@ -19,6 +20,12 @@ describe("checkPair", () => {
     const forward = checkPair(tokens, "color.text", "color.background");
     const swapped = checkPair(tokens, "color.background", "color.text");
     expect(swapped.ratio).toBe(forward.ratio);
+  });
+
+  it("rejects a text size it does not know instead of failing the pair silently", () => {
+    expect(() => checkPair(tokens, "color.text", "color.background", "Large" as TextSize)).toThrow(
+      'color.text on color.background: size must be "normal" or "large", not "Large"',
+    );
   });
 
   it("names the missing token when a path is wrong", () => {
