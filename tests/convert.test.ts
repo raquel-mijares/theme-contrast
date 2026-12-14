@@ -72,6 +72,13 @@ describe("convertLegacyTokens", () => {
     ]))).rejects.toThrow("color.ink.soft: ink is already a token, so it cannot hold other tokens");
   });
 
+  it("explains when a token has the same path as a group that came before it", async () => {
+    await expect(convertLegacyTokens("", returning([
+      { path: "color.brand.500", value: "#111" },
+      { path: "color.brand", value: "#000" },
+    ]))).rejects.toThrow("color.brand: this path already holds other tokens, so it cannot be a token too");
+  });
+
   it("lists every problem at once", async () => {
     await expect(convertLegacyTokens("", returning([
       { path: "color.a", value: "red" },
