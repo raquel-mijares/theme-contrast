@@ -26,8 +26,14 @@ function setToken(tree: TokenTree, path: string, token: TokenTree): void {
     group[key] = next;
     group = next as TokenTree;
   }
-  if (last in group) {
-    throw new Error(`${path}: the same path came back twice`);
+  const existing = group[last];
+  if (existing !== undefined) {
+    const isGroup = typeof existing === "object" && existing !== null && !("$value" in existing);
+    throw new Error(
+      isGroup
+        ? `${path}: this path already holds other tokens, so it cannot be a token too`
+        : `${path}: the same path came back twice`,
+    );
   }
   group[last] = token;
 }
