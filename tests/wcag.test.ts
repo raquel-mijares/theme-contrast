@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, meetsWcag } from "../src/contrast.js";
+import { contrastRatio, meetsWcag, type TextSize, type WcagLevel } from "../src/contrast.js";
 
 describe("meetsWcag", () => {
   it("uses 4.5:1 for normal text and 3:1 for large text at AA", () => {
@@ -12,6 +12,12 @@ describe("meetsWcag", () => {
     expect(meetsWcag(6.99, "AAA")).toBe(false);
     expect(meetsWcag(7, "AAA")).toBe(true);
     expect(meetsWcag(4.5, "AAA", "large")).toBe(true);
+  });
+
+  it("rejects a level or text size it does not know instead of returning false", () => {
+    expect(() => meetsWcag(21, "aa" as WcagLevel)).toThrow('level must be "AA" or "AAA", not "aa"');
+    expect(() => meetsWcag(21, "AA", "Large" as TextSize)).toThrow('size must be "normal" or "large", not "Large"');
+    expect(() => meetsWcag(21, "AA", "toString" as TextSize)).toThrow('not "toString"');
   });
 
   it("does not round up a ratio that is just under the threshold", () => {

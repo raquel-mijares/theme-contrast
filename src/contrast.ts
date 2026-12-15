@@ -22,5 +22,11 @@ const MINIMUM_RATIO: Record<WcagLevel, Record<TextSize, number>> = {
 };
 
 export function meetsWcag(ratio: number, level: WcagLevel, size: TextSize = "normal"): boolean {
+  if (!Object.hasOwn(MINIMUM_RATIO, level)) {
+    throw new Error(`level must be "AA" or "AAA", not "${String(level)}"`);
+  }
+  if (!Object.hasOwn(MINIMUM_RATIO[level], size)) {
+    throw new Error(`size must be "normal" or "large", not "${String(size)}"`);
+  }
   return ratio >= MINIMUM_RATIO[level][size];
 }
