@@ -4,7 +4,11 @@ function linearize(channel: number): number {
   return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
 }
 
-export function relativeLuminance([r, g, b]: Rgb): number {
+export function relativeLuminance(rgb: Rgb): number {
+  if (!rgb.every((channel) => Number.isFinite(channel) && channel >= 0 && channel <= 1)) {
+    throw new Error(`channels must be numbers from 0 to 1 (divide 0-255 values by 255), not [${rgb.join(", ")}]`);
+  }
+  const [r, g, b] = rgb;
   return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
 }
 

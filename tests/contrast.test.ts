@@ -20,4 +20,12 @@ describe("contrastRatio", () => {
     const gray = 0x77 / 255;
     expect(contrastRatio([gray, gray, gray], [1, 1, 1])).toBeCloseTo(4.48, 2);
   });
+
+  it("rejects 0-255 channels instead of returning a wrong ratio", () => {
+    expect(() => contrastRatio([255, 255, 255], [0, 0, 0])).toThrow("divide 0-255 values by 255");
+  });
+
+  it("rejects a channel that is not a finite number", () => {
+    expect(() => contrastRatio([Number.NaN, 0, 0], [1, 1, 1])).toThrow("not [NaN, 0, 0]");
+  });
 });
