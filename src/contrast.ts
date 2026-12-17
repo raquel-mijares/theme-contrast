@@ -26,6 +26,9 @@ const MINIMUM_RATIO: Record<WcagLevel, Record<TextSize, number>> = {
 };
 
 export function meetsWcag(ratio: number, level: WcagLevel, size: TextSize = "normal"): boolean {
+  if (typeof ratio !== "number" || !(ratio >= 1 && ratio <= 21)) {
+    throw new Error(`ratio must be a contrast ratio from 1 to 21, not ${String(ratio)}`);
+  }
   if (!Object.hasOwn(MINIMUM_RATIO, level)) {
     throw new Error(`level must be "AA" or "AAA", not "${String(level)}"`);
   }
