@@ -4,6 +4,7 @@ export type LegacyColor = { path: string; value: string };
 export type ExtractColors = (source: string) => Promise<LegacyColor[]>;
 
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+const HEX_WITH_ALPHA = /^#([0-9a-f]{4}|[0-9a-f]{8})$/i;
 const ALIAS = /^\{[^{}]+\}$/;
 const PATH = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
 
@@ -49,6 +50,10 @@ export async function convertLegacyTokens(source: string, extract: ExtractColors
   for (const { path, value } of colors) {
     if (!PATH.test(path)) {
       errors.push(`"${path}" is not a token path like color.ink`);
+      continue;
+    }
+    if (HEX_WITH_ALPHA.test(value)) {
+      errors.push(`${path}: "${value}" has an alpha channel, which is not supported yet, so use a six-digit hex like #rrggbb`);
       continue;
     }
     if (!HEX.test(value) && !ALIAS.test(value)) {

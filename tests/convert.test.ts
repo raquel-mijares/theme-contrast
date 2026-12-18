@@ -52,6 +52,15 @@ describe("convertLegacyTokens", () => {
     );
   });
 
+  it("names the alpha channel when a hex color has one, instead of saying it is not a hex color", async () => {
+    await expect(convertLegacyTokens("", returning([
+      { path: "color.overlay", value: "#00000080" },
+      { path: "color.scrim", value: "#0008" },
+    ]))).rejects.toThrow(
+      /color\.overlay: "#00000080" has an alpha channel, which is not supported yet, so use a six-digit hex like #rrggbb\n- color\.scrim: "#0008" has an alpha channel/,
+    );
+  });
+
   it("rejects paths that are not token paths", async () => {
     await expect(convertLegacyTokens("", returning([{ path: "color ink", value: "#000" }]))).rejects.toThrow(
       '"color ink" is not a token path like color.ink',
