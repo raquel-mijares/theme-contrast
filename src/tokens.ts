@@ -17,6 +17,9 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
     }
     node = isRecord(node) ? node[key] : undefined;
   }
+  if (isRecord(node) && typeof node.$ref === "string") {
+    throw new Error(`${path}: "$ref": "${node.$ref}" is a JSON Pointer reference, which is not supported yet, so use an alias like {color.ink}`);
+  }
   if (!isRecord(node) || !("$value" in node)) {
     const from = via.length > 0 ? ` (via ${via.join(" -> ")})` : "";
     throw new Error(`Token not found: ${path}${from}`);
