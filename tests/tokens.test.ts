@@ -29,6 +29,17 @@ describe("resolveColor", () => {
     );
   });
 
+  it("names a JSON Pointer reference instead of saying the token was not found", () => {
+    const tree = {
+      ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } },
+      text: { $type: "color", $ref: "#/ink" },
+      link: { $type: "color", $value: "{text}" },
+    };
+    const message = 'text: "$ref": "#/ink" is a JSON Pointer reference, which is not supported yet, so use an alias like {color.ink}';
+    expect(() => resolveColor(tree, "text")).toThrow(message);
+    expect(() => resolveColor(tree, "link")).toThrow(message);
+  });
+
   it("fails on a circular alias instead of looping forever", () => {
     expect(() => resolveColor(tokens, "color.loop-a")).toThrow("Circular alias");
   });
