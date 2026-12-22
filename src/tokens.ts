@@ -78,6 +78,9 @@ export function resolveColor(tree: TokenTree, path: string, seen: string[] = [])
   }
   const { $value } = token;
   const alias = typeof $value === "string" ? ALIAS.exec($value) : null;
+  if (alias?.[1] && /\s/.test(alias[1])) {
+    throw new Error(`${path}: "${String($value)}" has spaces inside the braces, but an alias is a token path with no spaces, like {color.ink}`);
+  }
   if (alias?.[1]) {
     return resolveColor(tree, alias[1], [...seen, path]);
   }

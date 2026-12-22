@@ -29,6 +29,16 @@ describe("resolveColor", () => {
     );
   });
 
+  it("names spaces inside an alias instead of saying the token was not found", () => {
+    const tree = {
+      ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } },
+      text: { $type: "color", $value: "{ ink }" },
+    };
+    expect(() => resolveColor(tree, "text")).toThrow(
+      'text: "{ ink }" has spaces inside the braces, but an alias is a token path with no spaces, like {color.ink}',
+    );
+  });
+
   it("names a JSON Pointer reference instead of saying the token was not found", () => {
     const tree = {
       ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } },
