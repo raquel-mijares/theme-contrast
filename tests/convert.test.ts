@@ -40,6 +40,17 @@ describe("convertLegacyTokens", () => {
     expect(received).toBe("--color-ink: #000;");
   });
 
+  it("rejects a __proto__ path instead of writing to every object", async () => {
+    try {
+      await expect(convertLegacyTokens("", returning([{ path: "__proto__.ink", value: "#000000" }]))).rejects.toThrow(
+        '"__proto__.ink" uses __proto__, which cannot be a token or group name',
+      );
+      expect(Object.hasOwn(Object.prototype, "ink")).toBe(false);
+    } finally {
+      Reflect.deleteProperty(Object.prototype, "ink");
+    }
+  });
+
   it("rejects an alias that points to a color that was not returned", async () => {
     await expect(convertLegacyTokens("", returning([{ path: "color.text", value: "{color.ink}" }]))).rejects.toThrow(
       "Token not found: color.ink (via color.text)",

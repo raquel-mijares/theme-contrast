@@ -52,6 +52,10 @@ export async function convertLegacyTokens(source: string, extract: ExtractColors
       errors.push(`"${path}" is not a token path like color.ink`);
       continue;
     }
+    if (path.split(".").includes("__proto__")) {
+      errors.push(`"${path}" uses __proto__, which cannot be a token or group name`);
+      continue;
+    }
     if (HEX_WITH_ALPHA.test(value)) {
       errors.push(`${path}: "${value}" has an alpha channel, which is not supported yet, so use a six-digit hex like #rrggbb`);
       continue;
