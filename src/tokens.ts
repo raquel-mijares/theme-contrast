@@ -10,15 +10,21 @@ function isRecord(value: unknown): value is TokenTree {
 
 function findToken(tree: TokenTree, path: string, via: string[]): { token: TokenTree; type: unknown } {
   let node: unknown = tree;
+  let parent: unknown;
   let type: unknown;
   for (const key of path.split(".")) {
     if (isRecord(node) && "$type" in node) {
       type = node.$type;
     }
+    parent = node;
     node = isRecord(node) ? node[key] : undefined;
   }
   if (isRecord(node) && typeof node.$ref === "string") {
     throw new Error(`${path}: "$ref": "${node.$ref}" is a JSON Pointer reference, which is not supported yet, so use an alias like {color.ink}`);
+  }
+  if (isRecord(parent) && "$value" in parent && /\.\$?value$/.test(path)) {
+    const tokenPath = path.replace(/\.\$?value$/, "");
+    throw new Error(`${path}: a DTCG alias points at the token, not at its value, so use {${tokenPath}}`);
   }
   if (!isRecord(node) || !("$value" in node)) {
     const from = via.length > 0 ? ` (via ${via.join(" -> ")})` : "";
