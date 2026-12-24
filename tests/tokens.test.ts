@@ -39,6 +39,24 @@ describe("resolveColor", () => {
     );
   });
 
+  it.each(["value", "$value"])("explains that an alias ending in .%s points at the value, not the token", (ending) => {
+    const tree = {
+      ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } },
+      text: { $type: "color", $value: `{ink.${ending}}` },
+    };
+    expect(() => resolveColor(tree, "text")).toThrow(
+      `ink.${ending}: a DTCG alias points at the token, not at its value, so use {ink}`,
+    );
+  });
+
+  it("still reads a token that is really named value", () => {
+    const tree = {
+      ink: { value: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } } },
+      text: { $type: "color", $value: "{ink.value}" },
+    };
+    expect(resolveColor(tree, "text")).toEqual([0, 0, 0]);
+  });
+
   it("names a JSON Pointer reference instead of saying the token was not found", () => {
     const tree = {
       ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } },
