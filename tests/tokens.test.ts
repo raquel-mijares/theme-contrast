@@ -29,6 +29,19 @@ describe("resolveColor", () => {
     );
   });
 
+  it("says when a path points at a group instead of saying the token was not found", () => {
+    const tree = {
+      color: { ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } } },
+      text: { $type: "color", $value: "{color}" },
+    };
+    expect(() => resolveColor(tree, "color")).toThrow("color has no $value, so it is a group, not a token");
+    expect(() => resolveColor(tree, "text")).toThrow("color has no $value, so it is a group, not a token (via text)");
+  });
+
+  it("does not read names every object inherits as groups", () => {
+    expect(() => resolveColor({}, "__proto__")).toThrow("Token not found: __proto__");
+  });
+
   it("names spaces inside an alias instead of saying the token was not found", () => {
     const tree = {
       ink: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } },
