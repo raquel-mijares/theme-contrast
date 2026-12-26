@@ -17,7 +17,7 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
       type = node.$type;
     }
     parent = node;
-    node = isRecord(node) ? node[key] : undefined;
+    node = isRecord(node) && Object.hasOwn(node, key) ? node[key] : undefined;
   }
   if (isRecord(node) && typeof node.$ref === "string") {
     throw new Error(`${path}: "$ref": "${node.$ref}" is a JSON Pointer reference, which is not supported yet, so use an alias like {color.ink}`);
@@ -26,8 +26,11 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
     const tokenPath = path.replace(/\.\$?value$/, "");
     throw new Error(`${path}: a DTCG alias points at the token, not at its value, so use {${tokenPath}}`);
   }
-  if (!isRecord(node) || !("$value" in node)) {
-    const from = via.length > 0 ? ` (via ${via.join(" -> ")})` : "";
+  const from = via.length > 0 ? ` (via ${via.join(" -> ")})` : "";
+  if (isRecord(node) && !("$value" in node)) {
+    throw new Error(`${path} has no $value, so it is a group, not a token${from}`);
+  }
+  if (!isRecord(node)) {
     throw new Error(`Token not found: ${path}${from}`);
   }
   return { token: node, type: node.$type ?? type };
