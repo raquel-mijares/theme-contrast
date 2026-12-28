@@ -81,6 +81,21 @@ describe("resolveColor", () => {
     expect(() => resolveColor(tree, "link")).toThrow(message);
   });
 
+  it("names $extends when a token could come from another group", () => {
+    const tree = {
+      button: { text: { $type: "color", $value: { colorSpace: "srgb", components: [0, 0, 0] } } },
+      primary: {
+        $extends: "{button}",
+        background: { $type: "color", $value: { colorSpace: "srgb", components: [1, 1, 1] } },
+      },
+      label: { $type: "color", $value: "{primary.text}" },
+    };
+    const message = "primary.text: not found in the file, but primary extends {button}, and inherited tokens are not supported yet";
+    expect(() => resolveColor(tree, "primary.text")).toThrow(message);
+    expect(() => resolveColor(tree, "label")).toThrow(`${message} (via label)`);
+    expect(resolveColor(tree, "primary.background")).toEqual([1, 1, 1]);
+  });
+
   it("fails on a circular alias instead of looping forever", () => {
     expect(() => resolveColor(tokens, "color.loop-a")).toThrow("Circular alias");
   });

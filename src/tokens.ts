@@ -12,10 +12,16 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
   let node: unknown = tree;
   let parent: unknown;
   let type: unknown;
+  let extended: { group: string; target: string } | undefined;
+  const walked: string[] = [];
   for (const key of path.split(".")) {
     if (isRecord(node) && "$type" in node) {
       type = node.$type;
     }
+    if (isRecord(node) && typeof node.$extends === "string") {
+      extended = { group: walked.join(".") || "the root group", target: node.$extends };
+    }
+    walked.push(key);
     parent = node;
     node = isRecord(node) && Object.hasOwn(node, key) ? node[key] : undefined;
   }
@@ -29,6 +35,9 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
   const from = via.length > 0 ? ` (via ${via.join(" -> ")})` : "";
   if (isRecord(node) && !("$value" in node)) {
     throw new Error(`${path} has no $value, so it is a group, not a token${from}`);
+  }
+  if (!isRecord(node) && extended) {
+    throw new Error(`${path}: not found in the file, but ${extended.group} extends ${extended.target}, and inherited tokens are not supported yet${from}`);
   }
   if (!isRecord(node)) {
     throw new Error(`Token not found: ${path}${from}`);
