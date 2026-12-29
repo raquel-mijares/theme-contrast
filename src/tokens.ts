@@ -33,6 +33,9 @@ function findToken(tree: TokenTree, path: string, via: string[]): { token: Token
     throw new Error(`${path}: a DTCG alias points at the token, not at its value, so use {${tokenPath}}`);
   }
   const from = via.length > 0 ? ` (via ${via.join(" -> ")})` : "";
+  if (isRecord(node) && !("$value" in node) && isRecord(node.$root)) {
+    throw new Error(`${path} is a group with a root token, so use {${path}.$root}${from}`);
+  }
   if (isRecord(node) && !("$value" in node)) {
     throw new Error(`${path} has no $value, so it is a group, not a token${from}`);
   }

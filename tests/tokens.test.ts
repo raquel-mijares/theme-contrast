@@ -38,6 +38,19 @@ describe("resolveColor", () => {
     expect(() => resolveColor(tree, "text")).toThrow("color has no $value, so it is a group, not a token (via text)");
   });
 
+  it("points at $root when a group has a root token", () => {
+    const tree = {
+      color: {
+        $type: "color",
+        brand: { $root: { $value: { colorSpace: "srgb", components: [0, 0, 0] } } },
+        text: { $value: "{color.brand}" },
+      },
+    };
+    expect(() => resolveColor(tree, "color.brand")).toThrow("color.brand is a group with a root token, so use {color.brand.$root}");
+    expect(() => resolveColor(tree, "color.text")).toThrow("use {color.brand.$root} (via color.text)");
+    expect(resolveColor(tree, "color.brand.$root")).toEqual([0, 0, 0]);
+  });
+
   it("does not read names every object inherits as groups", () => {
     expect(() => resolveColor({}, "__proto__")).toThrow("Token not found: __proto__");
   });
