@@ -133,6 +133,21 @@ describe("resolveColor", () => {
     expect(() => resolveColor(tokens, "color.focus-width")).toThrow("color.focus-width is a dimension token, not a color");
   });
 
+  it("asks for a $type when neither the token nor its groups have one", () => {
+    const black = { colorSpace: "srgb", components: [0, 0, 0] };
+    const tree = {
+      ink: { $value: black },
+      text: { $type: "color", $value: "{ink}" },
+      typed: { $type: "color", ink: { $value: black } },
+      link: { $value: "{typed.ink}" },
+    };
+    const message = 'ink: no $type on the token or its groups, so add "$type": "color"';
+    expect(() => resolveColor(tree, "ink")).toThrow(message);
+    expect(() => resolveColor(tree, "text")).toThrow(message);
+    expect(resolveColor(tree, "typed.ink")).toEqual([0, 0, 0]);
+    expect(resolveColor(tree, "link")).toEqual([0, 0, 0]);
+  });
+
   it("names the type when an alias points to a token that is not a color", () => {
     expect(() => resolveColor(tokens, "color.gap")).toThrow("spacing.small is a dimension token, not a color");
   });
