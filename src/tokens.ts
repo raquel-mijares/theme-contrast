@@ -105,5 +105,8 @@ export function resolveColor(tree: TokenTree, path: string, seen: string[] = [])
   if (alias?.[1]) {
     return resolveColor(tree, alias[1], [...seen, path]);
   }
+  if (type === undefined && isRecord($value)) {
+    throw new Error(`${path}: no $type on the token or its groups, so add "$type": "color"`);
+  }
   return toRgb($value, path);
 }
